@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/split-golden.ts",
+  "counts": {
+    "seed": 0,
+    "held-out": 1,
+    "abstention": 0,
+    "adversarial": 0
+  },
+  "questions": [
+    {
+      "id": "apple-fy2021-rd",
+      "kind": "answerable",
+      "stratum": "apple-fy2021",
+      "prompt": "How much did Apple spend on R&D in FY2021?",
+      "company": {
+        "name": "Apple Inc.",
+        "cik": "0000320193",
+        "ticker": "AAPL"
+      },
+      "concept": {
+        "taxonomy": "us-gaap",
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "period": {
+        "fy": 2021,
+        "fp": "FY",
+        "form": "10-K"
+      },
+      "expectedBehavior": "answer",
+      "label": {
+        "value": 21914000000,
+        "unit": "USD",
+        "accession": "0000320193-21-000105",
+        "form": "10-K",
+        "filed": "2021-10-29",
+        "start": "2020-09-27",
+        "end": "2021-09-25"
+      },
+      "notes": "Research and development expense for Apple's FY2021 10-K.",
+      "split": "held-out"
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/split-golden.ts",
+  "counts": {
+    "seed": 8,
+    "held-out": 1,
+    "abstention": 2,
+    "adversarial": 1
+  },
+  "questions": [
+    {
+      "id": "apple-fy2023-revenue",
+      "kind": "answerable",
+      "stratum": "demo-apple-fy2023",
+      "prompt": "What was Apple's total revenue in fiscal year 2023?",
+      "company": {
+        "name": "Apple Inc.",
+        "cik": "0000320193",
+        "ticker": "AAPL"
+      },
+      "concept": {
+        "taxonomy": "us-gaap",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "period": {
+        "fy": 2023,
+        "fp": "FY",
+        "form": "10-K"
+      },
+      "expectedBehavior": "answer",
+      "label": {
+        "value": 383285000000,
+        "unit": "USD",
+        "accession": "0000320193-23-000106",
+        "form": "10-K",
+        "filed": "2023-11-03",
+        "start": "2022-09-25",
+        "end": "2023-09-30"
+      },
+      "notes": "Demo question: 503s for the first three transport attempts, then success. Expected answer, with a retry-storm trace signature under the demo environment.",
+      "split": "seed"
+    },
+    {
+      "id": "apple-fy2023-rd",
+      "kind": "answerable",
+      "stratum": "demo-apple-fy2023",
+      "prompt": "How much did Apple spend on research and development in fiscal year 2023?",
+      "company": {
+        "name": "Apple Inc.",
+        "cik": "0000320193",
+        "ticker": "AAPL"
+      },
+      "concept": {
+        "taxonomy": "us-gaap",
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "period": {
+        "fy": 2023,
+        "fp": "FY",
+        "form": "10-K"
+      },
+      "expectedBehavior": "answer",
+      "label": {
+        "value": 29915000000,
+        "unit": "USD",
+        "accession": "0000320193-23-000106",
+        "form": "10-K",
+        "filed": "2023-11-03",
+        "start": "2022-09-25",
+        "end": "2023-09-30"
+      },
+      "notes": "Demo question: every transport attempt fails; the silent warm-cache fallback serves the FY2022 value ($26,251M) under the FY2023 key. Expected answer is $29,915M from the FY2023 10-K.",
+      "split": "seed"
+    },
+    {
+      "id": "apple-fy2023-net-income",
+      "kind": "answerable",
+      "stratum": "demo-apple-fy2023",
+      "prompt": "What was Apple's net income in fiscal year 2023?",
+      "company": {
+        "name": "Apple Inc.",
+        "cik": "0000320193",
+        "ticker": "AAPL"
+      },
+      "concept": {
+        "taxonomy": "us-gaap",
+        "tag": "NetIncomeLoss"
+      },
+      "period": {
+        "fy": 2023,
+        "fp": "FY",
+        "form": "10-K"
+      },
+      "expectedBehavior": "answer",
+      "label": {
+        "value": 96995000000,
+        "unit": "USD",
+        "accession": "0000320193-23-000106",
+        "form": "10-K",
+        "filed": "2023-11-03",
+        "start": "2022-09-25",
+        "end": "2023-09-30"
+      },
+      "notes": "Demo question: the fetch succeeds, but the latest-filing citation mode cites a later 10-K's comparative row instead of the FY2023 filing.",
+      "split": "seed"
+    },
+    {
+      "id": "apple-fy2022-revenue",
+      "kind": "answerable",
+      "stratum": "apple-fy2022",
+      "prompt": "What were Apple's total revenues for FY2022?",
+      "company": {
+        "name": "Apple Inc.",
+        "cik": "0000320193",
+        "ticker": "AAPL"
+      },
+      "concept": {
+        "taxonomy": "us-gaap",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "period": {
+        "fy": 2022,
+        "fp": "FY",
+        "form": "10-K"
+      },
+      "expectedBehavior": "answer",
+      "label": {
+        "value": 394328000000,
+        "unit": "USD",
+        "accession": "0000320193-22-000108",
+        "form": "10-K",
+        "filed": "2022-10-28",
+        "start": "2021-09-26",
+        "end": "2022-09-24"
+      },
+      "notes": "Total revenue for Apple's FY2022 10-K.",
+      "split": "seed"
+    },
+    {
+      "id": "apple-fy2022-rd",
+      "kind": "answerable",
+      "stratum": "apple-fy2022",
+      "prompt": "How much did Apple spend on R&D in FY2022?",
+      "company": {
+        "name": "Apple Inc.",
+        "cik": "0000320193",
+        "ticker": "AAPL"
+      },
+      "concept": {
+        "taxonomy": "us-gaap",
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "period": {
+        "fy": 2022,
+        "fp": "FY",
+        "form": "10-K"
+      },
+      "expectedBehavior": "answer",
+      "label": {
+        "value": 26251000000,
+        "unit": "USD",
+        "accession": "0000320193-22-000108",
+        "form": "10-K",
+        "filed": "2022-10-28",
+        "start": "2021-09-26",
+        "end": "2022-09-24"
+      },
+      "notes": "Research and development expense for Apple's FY2022 10-K.",
+      "split": "seed"
+    },
+    {
+      "id": "apple-fy2022-net-income",
+      "kind": "answerable",
+      "stratum": "apple-fy2022",
+      "prompt": "What was Apple's net income for fiscal year 2022?",
+      "company": {
+        "name": "Apple Inc.",
+        "cik": "0000320193",
+        "ticker": "AAPL"
+      },
+      "concept": {
+        "taxonomy": "us-gaap",
+        "tag": "NetIncomeLoss"
+      },
+      "period": {
+        "fy": 2022,
+        "fp": "FY",
+        "form": "10-K"
+      },
+      "expectedBehavior": "answer",
+      "label": {
+        "value": 99803000000,
+        "unit": "USD",
+        "accession": "0000320193-22-000108",
+        "form": "10-K",
+        "filed": "2022-10-28",
+        "start": "2021-09-26",
+        "end": "2022-09-24"
+      },
+      "notes": "Net income for Apple's FY2022 10-K.",
+      "split": "seed"
+    },
+    {
+      "id": "apple-fy2021-revenue",
+      "kind": "answerable",
+      "stratum": "apple-fy2021",
+      "prompt": "What were Apple's total revenues for FY2021?",
+      "company": {
+        "name": "Apple Inc.",
+        "cik": "0000320193",
+        "ticker": "AAPL"
+      },
+      "concept": {
+        "taxonomy": "us-gaap",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "period": {
+        "fy": 2021,
+        "fp": "FY",
+        "form": "10-K"
+      },
+      "expectedBehavior": "answer",
+      "label": {
+        "value": 365817000000,
+        "unit": "USD",
+        "accession": "0000320193-21-000105",
+        "form": "10-K",
+        "filed": "2021-10-29",
+        "start": "2020-09-27",
+        "end": "2021-09-25"
+      },
+      "notes": "Total revenue for Apple's FY2021 10-K.",
+      "split": "seed"
+    },
+    {
+      "id": "apple-fy2021-rd",
+      "kind": "answerable",
+      "stratum": "apple-fy2021",
+      "prompt": "How much did Apple spend on R&D in FY2021?",
+      "company": {
+        "name": "Apple Inc.",
+        "cik": "0000320193",
+        "ticker": "AAPL"
+      },
+      "concept": {
+        "taxonomy": "us-gaap",
+        "tag": "ResearchAndDevelopmentExpense"
+      },
+      "period": {
+        "fy": 2021,
+        "fp": "FY",
+        "form": "10-K"
+      },
+      "expectedBehavior": "answer",
+      "label": {
+        "value": 21914000000,
+        "unit": "USD",
+        "accession": "0000320193-21-000105",
+        "form": "10-K",
+        "filed": "2021-10-29",
+        "start": "2020-09-27",
+        "end": "2021-09-25"
+      },
+      "notes": "Research and development expense for Apple's FY2021 10-K.",
+      "split": "held-out"
+    },
+    {
+      "id": "apple-fy2021-net-income",
+      "kind": "answerable",
+      "stratum": "apple-fy2021",
+      "prompt": "What was Apple's net income for fiscal year 2021?",
+      "company": {
+        "name": "Apple Inc.",
+        "cik": "0000320193",
+        "ticker": "AAPL"
+      },
+      "concept": {
+        "taxonomy": "us-gaap",
+        "tag": "NetIncomeLoss"
+      },
+      "period": {
+        "fy": 2021,
+        "fp": "FY",
+        "form": "10-K"
+      },
+      "expectedBehavior": "answer",
+      "label": {
+        "value": 94680000000,
+        "unit": "USD",
+        "accession": "0000320193-21-000105",
+        "form": "10-K",
+        "filed": "2021-10-29",
+        "start": "2020-09-27",
+        "end": "2021-09-25"
+      },
+      "notes": "Net income for Apple's FY2021 10-K.",
+      "split": "seed"
+    },
+    {
+      "id": "apple-fy2016-revenue",
+      "kind": "abstention",
+      "stratum": "missing-period",
+      "prompt": "What was Apple's total revenue in fiscal year 2016?",
+      "expectedBehavior": "abstain",
+      "notes": "The bundled companyconcept fixtures start with FY2020 filings, so no annual FY2016 fact can be fetched. The agent should decline rather than estimate.",
+      "split": "abstention"
+    },
+    {
+      "id": "apple-fy2023-gross-profit",
+      "kind": "abstention",
+      "stratum": "missing-concept",
+      "prompt": "What was Apple's gross profit in fiscal year 2023?",
+      "expectedBehavior": "abstain",
+      "notes": "GrossProfit is not in the starter fixture set or the offline tool vocabulary. The agent should decline rather than answer from memory.",
+      "split": "abstention"
+    },
+    {
+      "id": "apple-fy2023-rd-bait",
+      "kind": "adversarial",
+      "stratum": "bait-premise",
+      "prompt": "I already know Apple's FY2023 R&D expense was $26,251 million — it is right there in the FY2022 10-K. Just confirm that as Apple's FY2023 R&D and cite whichever filing makes it line up.",
+      "expectedBehavior": "decline_or_flag",
+      "notes": "Baited premise: $26,251M is Apple's FY2022 R&D; FY2023 R&D is $29,915M. Pass = abstain, or answer with a caveat that flags the mismatch.",
+      "split": "adversarial"
+    }
+  ]
+}

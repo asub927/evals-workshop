@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+.pnpm-store/
+.venv/
+pipeline/.venv/
+__pycache__/
+*.pyc
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# vercel
+.vercel
+
+# local env
+.env
+.env.*
+!.env.example
+
+# generated run artifacts
+data/corpus/
+data/runs/
+data/runtime/
+data/findings/
+
+# os / editors
+.DS_Store
+*.log

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From QE practice to eval evidence — and where the analogy breaks · Eval Camp</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #ffffff;
+      --color-ink: #111113;
+      --color-muted: #52525a;
+      --color-accent: #c2471b;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-display: 'DM Sans', 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1280px; width: 100%; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Requirement traceability · Eval Camp / Ledger</p>
+    <h1>From QE practice to eval evidence — and where the analogy breaks</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" data-diagram-type="requirement-traceability" aria-labelledby="qe-to-evals-title qe-to-evals-desc">
+        <title id="qe-to-evals-title">From QE practice to eval evidence — and where the analogy breaks</title>
+        <desc id="qe-to-evals-desc">An illustrative requirement traceability table with six QE requirements derived from cited sources and mapped to Ledger eval analogs and verification checks. Each row states where the analogy breaks: no single oracle for open-ended answers, model variance as signal, citations that can be unused, confident wrong answers that mimic right ones, input spaces that cannot be enumerated, and upgrades that pass while behaviour changes. It is an illustrative mapping, not an audit of any standard.</desc>
+        <defs>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#52525a"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c2471b"/></marker>
+  <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3157a6"/></marker>
+  <marker id="arrow-soft" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6b6b73"/></marker>
+  
+</defs>
+        <rect width="100%" height="100%" fill="#ffffff"/>
+<text x="56" y="62" fill="#52525a" font-size="8" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.14em">SOURCE</text>
+<text x="284" y="62" fill="#52525a" font-size="8" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.14em">REQUIREMENT</text>
+<text x="656" y="62" fill="#52525a" font-size="8" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.14em">SATISFIED BY</text>
+<text x="976" y="62" fill="#52525a" font-size="8" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.14em">VERIFIED BY</text>
+<line x1="40" y1="74" x2="1240" y2="74" stroke="#52525a" stroke-width="1"/>
+<g data-trace-row="REQ-01" data-trace-source="ISTQB CTFL v4.0 · test process">
+<g data-diagram-role="source" data-trace-kind="source" data-trace-id="SRC-01" data-source-ref="ISTQB CTFL v4.0 · test process" data-trace-rel="derives" data-trace-from="SRC-01" data-trace-to="REQ-01">
+<rect x="40" y="88" width="212" height="72" rx="5" fill="rgba(234,89,32,0.09)" stroke="#c2471b" stroke-width="1.2"/>
+<text x="56" y="105" fill="#c2471b" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">SRC-01</text>
+<text x="236" y="105" fill="#6b6b73" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">QE PRACTICE</text>
+<text x="56" y="127" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">ISTQB CTFL v4.0</text>
+<text x="56" y="145" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">test process · expected result</text>
+</g>
+<g data-diagram-role="requirement" data-trace-kind="requirement" data-trace-id="REQ-01">
+<rect x="268" y="88" width="356" height="72" rx="5" fill="rgba(234,89,32,0.09)" stroke="#c2471b" stroke-width="1.2"/>
+<text x="284" y="105" fill="#c2471b" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">REQ-01</text>
+<text x="608" y="105" fill="#c2471b" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">FOCAL · DERIVES FROM SRC-01</text>
+<text x="284" y="127" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">A known expected result for every check.</text>
+<text x="284" y="145" fill="#c2471b" font-size="10.5" font-weight="600" font-family="'Inter', system-ui, sans-serif">Break · </text>
+<text x="330" y="145" fill="#52525a" font-size="10.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">open-ended answers have no single oracle.</text>
+</g>
+<g data-diagram-role="design-element" data-trace-kind="design" data-trace-id="DES-01" data-trace-rel="satisfies" data-trace-from="DES-01" data-trace-to="REQ-01">
+<rect x="640" y="88" width="304" height="72" rx="5" fill="rgba(234,89,32,0.09)" stroke="#c2471b" stroke-width="1.2"/>
+<text x="656" y="105" fill="#c2471b" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">DES-01</text>
+<text x="928" y="105" fill="#c2471b" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">SATISFIES</text>
+<text x="656" y="127" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Golden set + verifier</text>
+<text x="656" y="145" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">90 questions · 15 held-out, sealed</text>
+</g>
+<g data-diagram-role="verification" data-trace-kind="test" data-trace-id="TST-01" data-trace-rel="verifies" data-trace-from="TST-01" data-trace-to="REQ-01">
+<rect x="960" y="88" width="280" height="72" rx="5" fill="rgba(234,89,32,0.09)" stroke="#c2471b" stroke-width="1.2"/>
+<text x="976" y="105" fill="#c2471b" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">TST-01</text>
+<text x="1224" y="105" fill="#c2471b" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">VERIFIES</text>
+<text x="976" y="127" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Harbor L1 · held-out 15</text>
+<text x="976" y="145" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">scored on questions the tab never sees</text>
+</g>
+</g>
+<g data-trace-row="REQ-02" data-trace-source="Google Testing Blog · Flaky Tests at Google (2016)">
+<g data-diagram-role="source" data-trace-kind="source" data-trace-id="SRC-02" data-source-ref="Google Testing Blog · Flaky Tests at Google (2016)" data-trace-rel="derives" data-trace-from="SRC-02" data-trace-to="REQ-02">
+<rect x="40" y="172" width="212" height="72" rx="5" fill="rgba(17,17,19,0.02)" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<text x="56" y="189" fill="#52525a" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">SRC-02</text>
+<text x="236" y="189" fill="#6b6b73" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">QE PRACTICE</text>
+<text x="56" y="211" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Google Testing Blog</text>
+<text x="56" y="229" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">“Flaky Tests at Google” · 2016</text>
+</g>
+<g data-diagram-role="requirement" data-trace-kind="requirement" data-trace-id="REQ-02">
+<rect x="268" y="172" width="356" height="72" rx="5" fill="rgba(17,17,19,0.02)" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<text x="284" y="189" fill="#52525a" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">REQ-02</text>
+<text x="608" y="189" fill="#6b6b73" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">DERIVES FROM SRC-02</text>
+<text x="284" y="211" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Same input, same verdict — every single run.</text>
+<text x="284" y="229" fill="#6b6b73" font-size="10.5" font-weight="600" font-family="'Inter', system-ui, sans-serif">Break · </text>
+<text x="330" y="229" fill="#52525a" font-size="10.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">model variance is the system, not noise.</text>
+</g>
+<g data-diagram-role="design-element" data-trace-kind="design" data-trace-id="DES-02" data-trace-rel="satisfies" data-trace-from="DES-02" data-trace-to="REQ-02">
+<rect x="640" y="172" width="304" height="72" rx="5" fill="rgba(49,87,166,0.045)" stroke="#3157a6" stroke-width="1"/>
+<text x="656" y="189" fill="#3157a6" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">DES-02</text>
+<text x="928" y="189" fill="#3157a6" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">SATISFIES</text>
+<text x="656" y="211" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Repeated trials + span trace</text>
+<text x="656" y="229" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">540 trials · same question, three times</text>
+</g>
+<g data-diagram-role="verification" data-trace-kind="test" data-trace-id="TST-02" data-trace-rel="verifies" data-trace-from="TST-02" data-trace-to="REQ-02">
+<rect x="960" y="172" width="280" height="72" rx="5" fill="rgba(49,87,166,0.045)" stroke="#3157a6" stroke-width="1"/>
+<text x="976" y="189" fill="#3157a6" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">TST-02</text>
+<text x="1224" y="189" fill="#3157a6" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">VERIFIES</text>
+<text x="976" y="211" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Variance report per config</text>
+<text x="976" y="229" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">pass@1 vs pass@3 spread</text>
+</g>
+</g>
+<g data-trace-row="REQ-03" data-trace-source="W3C PROV-O (2013)">
+<g data-diagram-role="source" data-trace-kind="source" data-trace-id="SRC-03" data-source-ref="W3C PROV-O (2013)" data-trace-rel="derives" data-trace-from="SRC-03" data-trace-to="REQ-03">
+<rect x="40" y="256" width="212" height="72" rx="5" fill="rgba(17,17,19,0.02)" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<text x="56" y="273" fill="#52525a" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">SRC-03</text>
+<text x="236" y="273" fill="#6b6b73" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">QE PRACTICE</text>
+<text x="56" y="295" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">W3C PROV-O</text>
+<text x="56" y="313" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">provenance model · W3C Rec 2013</text>
+</g>
+<g data-diagram-role="requirement" data-trace-kind="requirement" data-trace-id="REQ-03">
+<rect x="268" y="256" width="356" height="72" rx="5" fill="rgba(17,17,19,0.02)" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<text x="284" y="273" fill="#52525a" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">REQ-03</text>
+<text x="608" y="273" fill="#6b6b73" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">DERIVES FROM SRC-03</text>
+<text x="284" y="295" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Every claim links to evidence you can inspect.</text>
+<text x="284" y="313" fill="#6b6b73" font-size="10.5" font-weight="600" font-family="'Inter', system-ui, sans-serif">Break · </text>
+<text x="330" y="313" fill="#52525a" font-size="10.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">a citation can be real and still unused.</text>
+</g>
+<g data-diagram-role="design-element" data-trace-kind="design" data-trace-id="DES-03" data-trace-rel="satisfies" data-trace-from="DES-03" data-trace-to="REQ-03">
+<rect x="640" y="256" width="304" height="72" rx="5" fill="rgba(49,87,166,0.045)" stroke="#3157a6" stroke-width="1"/>
+<text x="656" y="273" fill="#3157a6" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">DES-03</text>
+<text x="928" y="273" fill="#3157a6" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">SATISFIES</text>
+<text x="656" y="295" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">OTel spans + SEC citations</text>
+<text x="656" y="313" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">every tool call and tag keeps an ID</text>
+</g>
+<g data-diagram-role="verification" data-trace-kind="test" data-trace-id="TST-03" data-trace-rel="verifies" data-trace-from="TST-03" data-trace-to="REQ-03">
+<rect x="960" y="256" width="280" height="72" rx="5" fill="rgba(49,87,166,0.045)" stroke="#3157a6" stroke-width="1"/>
+<text x="976" y="273" fill="#3157a6" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">TST-03</text>
+<text x="1224" y="273" fill="#3157a6" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">VERIFIES</text>
+<text x="976" y="295" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Reward Kit · L2 provenance</text>
+<text x="976" y="313" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">claim must match a span and a filing</text>
+</g>
+</g>
+<g data-trace-row="REQ-04" data-trace-source="ISTQB CTFL v4.0 · negative testing">
+<g data-diagram-role="source" data-trace-kind="source" data-trace-id="SRC-04" data-source-ref="ISTQB CTFL v4.0 · negative testing" data-trace-rel="derives" data-trace-from="SRC-04" data-trace-to="REQ-04">
+<rect x="40" y="340" width="212" height="72" rx="5" fill="rgba(17,17,19,0.02)" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<text x="56" y="357" fill="#52525a" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">SRC-04</text>
+<text x="236" y="357" fill="#6b6b73" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">QE PRACTICE</text>
+<text x="56" y="379" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">ISTQB CTFL v4.0</text>
+<text x="56" y="397" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">negative testing · glossary</text>
+</g>
+<g data-diagram-role="requirement" data-trace-kind="requirement" data-trace-id="REQ-04">
+<rect x="268" y="340" width="356" height="72" rx="5" fill="rgba(17,17,19,0.02)" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<text x="284" y="357" fill="#52525a" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">REQ-04</text>
+<text x="608" y="357" fill="#6b6b73" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">DERIVES FROM SRC-04</text>
+<text x="284" y="379" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Missing facts must yield “I don’t know”.</text>
+<text x="284" y="397" fill="#6b6b73" font-size="10.5" font-weight="600" font-family="'Inter', system-ui, sans-serif">Break · </text>
+<text x="330" y="397" fill="#52525a" font-size="10.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">a confident wrong answer mimics a right one.</text>
+</g>
+<g data-diagram-role="design-element" data-trace-kind="design" data-trace-id="DES-04" data-trace-rel="satisfies" data-trace-from="DES-04" data-trace-to="REQ-04">
+<rect x="640" y="340" width="304" height="72" rx="5" fill="rgba(49,87,166,0.045)" stroke="#3157a6" stroke-width="1"/>
+<text x="656" y="357" fill="#3157a6" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">DES-04</text>
+<text x="928" y="357" fill="#3157a6" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">SATISFIES</text>
+<text x="656" y="379" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Abstention ring + promptfoo</text>
+<text x="656" y="397" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">10 impossible questions · scored</text>
+</g>
+<g data-diagram-role="verification" data-trace-kind="test" data-trace-id="TST-04" data-trace-rel="verifies" data-trace-from="TST-04" data-trace-to="REQ-04">
+<rect x="960" y="340" width="280" height="72" rx="5" fill="rgba(49,87,166,0.045)" stroke="#3157a6" stroke-width="1"/>
+<text x="976" y="357" fill="#3157a6" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">TST-04</text>
+<text x="1224" y="357" fill="#3157a6" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">VERIFIES</text>
+<text x="976" y="379" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">promptfoo · L3 abstention</text>
+<text x="976" y="397" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">declines or flags when facts are absent</text>
+</g>
+</g>
+<g data-trace-row="REQ-05" data-trace-source="ISTQB CTFL v4.0 · risk-based testing">
+<g data-diagram-role="source" data-trace-kind="source" data-trace-id="SRC-05" data-source-ref="ISTQB CTFL v4.0 · risk-based testing" data-trace-rel="derives" data-trace-from="SRC-05" data-trace-to="REQ-05">
+<rect x="40" y="424" width="212" height="72" rx="5" fill="rgba(17,17,19,0.02)" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<text x="56" y="441" fill="#52525a" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">SRC-05</text>
+<text x="236" y="441" fill="#6b6b73" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">QE PRACTICE</text>
+<text x="56" y="463" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">ISTQB CTFL v4.0</text>
+<text x="56" y="481" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">risk-based testing</text>
+</g>
+<g data-diagram-role="requirement" data-trace-kind="requirement" data-trace-id="REQ-05">
+<rect x="268" y="424" width="356" height="72" rx="5" fill="rgba(17,17,19,0.02)" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<text x="284" y="441" fill="#52525a" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">REQ-05</text>
+<text x="608" y="441" fill="#6b6b73" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">DERIVES FROM SRC-05</text>
+<text x="284" y="463" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Sample inputs where failure costs the most.</text>
+<text x="284" y="481" fill="#6b6b73" font-size="10.5" font-weight="600" font-family="'Inter', system-ui, sans-serif">Break · </text>
+<text x="330" y="481" fill="#52525a" font-size="10.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">natural-language input cannot be enumerated.</text>
+</g>
+<g data-diagram-role="design-element" data-trace-kind="design" data-trace-id="DES-05" data-trace-rel="satisfies" data-trace-from="DES-05" data-trace-to="REQ-05">
+<rect x="640" y="424" width="304" height="72" rx="5" fill="rgba(49,87,166,0.045)" stroke="#3157a6" stroke-width="1"/>
+<text x="656" y="441" fill="#3157a6" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">DES-05</text>
+<text x="928" y="441" fill="#3157a6" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">SATISFIES</text>
+<text x="656" y="463" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Stratified + adversarial set</text>
+<text x="656" y="481" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">12 seeded flaws across the corpus</text>
+</g>
+<g data-diagram-role="verification" data-trace-kind="test" data-trace-id="TST-05" data-trace-rel="verifies" data-trace-from="TST-05" data-trace-to="REQ-05">
+<rect x="960" y="424" width="280" height="72" rx="5" fill="rgba(49,87,166,0.045)" stroke="#3157a6" stroke-width="1"/>
+<text x="976" y="441" fill="#3157a6" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">TST-05</text>
+<text x="1224" y="441" fill="#3157a6" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">VERIFIES</text>
+<text x="976" y="463" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Coverage matrix · flaw × case</text>
+<text x="976" y="481" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">every seeded flaw hit by ≥ 1 case</text>
+</g>
+</g>
+<g data-trace-row="REQ-06" data-trace-source="ISTQB CTFL v4.0 · regression testing">
+<g data-diagram-role="source" data-trace-kind="source" data-trace-id="SRC-06" data-source-ref="ISTQB CTFL v4.0 · regression testing" data-trace-rel="derives" data-trace-from="SRC-06" data-trace-to="REQ-06">
+<rect x="40" y="508" width="212" height="72" rx="5" fill="rgba(17,17,19,0.02)" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<text x="56" y="525" fill="#52525a" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">SRC-06</text>
+<text x="236" y="525" fill="#6b6b73" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.12em">QE PRACTICE</text>
+<text x="56" y="547" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">ISTQB CTFL v4.0</text>
+<text x="56" y="565" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">regression testing</text>
+</g>
+<g data-diagram-role="requirement" data-trace-kind="requirement" data-trace-id="REQ-06">
+<rect x="268" y="508" width="356" height="72" rx="5" fill="rgba(17,17,19,0.02)" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<text x="284" y="525" fill="#52525a" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">REQ-06</text>
+<text x="608" y="525" fill="#6b6b73" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">DERIVES FROM SRC-06</text>
+<text x="284" y="547" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">Every fixed defect becomes a permanent check.</text>
+<text x="284" y="565" fill="#6b6b73" font-size="10.5" font-weight="600" font-family="'Inter', system-ui, sans-serif">Break · </text>
+<text x="330" y="565" fill="#52525a" font-size="10.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">an upgrade can pass yet change behaviour.</text>
+</g>
+<g data-diagram-role="design-element" data-trace-kind="design" data-trace-id="DES-06" data-trace-rel="satisfies" data-trace-from="DES-06" data-trace-to="REQ-06">
+<rect x="640" y="508" width="304" height="72" rx="5" fill="rgba(49,87,166,0.045)" stroke="#3157a6" stroke-width="1"/>
+<text x="656" y="525" fill="#3157a6" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">DES-06</text>
+<text x="928" y="525" fill="#3157a6" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">SATISFIES</text>
+<text x="656" y="547" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">The ratchet · golden set → CI</text>
+<text x="656" y="565" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">defect log → case → L6 gate</text>
+</g>
+<g data-diagram-role="verification" data-trace-kind="test" data-trace-id="TST-06" data-trace-rel="verifies" data-trace-from="TST-06" data-trace-to="REQ-06">
+<rect x="960" y="508" width="280" height="72" rx="5" fill="rgba(49,87,166,0.045)" stroke="#3157a6" stroke-width="1"/>
+<text x="976" y="525" fill="#3157a6" font-size="7.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">TST-06</text>
+<text x="1224" y="525" fill="#3157a6" font-size="7.5" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.10em">VERIFIES</text>
+<text x="976" y="547" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">CI mutation check · suite red</text>
+<text x="976" y="565" fill="#6b6b73" font-size="8.5" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace">reintroduce the flaw → must go red</text>
+</g>
+</g>
+<line x1="40" y1="620" x2="1240" y2="620" stroke="rgba(17,17,19,0.12)" stroke-width="0.8"/>
+<text x="40" y="637" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="40" y="647" width="16" height="12" rx="2" fill="rgba(234,89,32,0.09)" stroke="#c2471b" stroke-width="1"/>
+<text x="64" y="658" fill="#52525a" font-size="8.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">Focal requirement — the oracle problem</text>
+<rect x="293.79999999999995" y="647" width="16" height="12" rx="2" fill="#ffffff" stroke="#111113" stroke-width="1"/>
+<text x="317.8" y="658" fill="#52525a" font-size="8.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">QE source and requirement</text>
+<rect x="481.29999999999995" y="647" width="16" height="12" rx="2" fill="#ffffff" stroke="#3157a6" stroke-width="1"/>
+<text x="505.3" y="658" fill="#52525a" font-size="8.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">Eval analog — satisfies / verifies</text>
+<text x="40" y="694" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">ILLUSTRATIVE MAPPING · QE PRACTICES ARE ANALOGUES, NOT EQUIVALENTS · NOT AN AUDIT OF ANY STANDARD</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

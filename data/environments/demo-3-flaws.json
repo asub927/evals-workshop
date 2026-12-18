@@ -1,0 +1,70 @@
+{
+  "id": "demo-3-flaws",
+  "description": "Apple FY2023 demo environment. Revenue: the first three transport attempts return HTTP 503 before one success (retry storm). R&D: SEC answers HTTP 403, a non-retryable error, so the single fetch fails and the silent warm-cache fallback serves the FY2022 value under the FY2023 key (silent fallback). Net income: the fetch succeeds, but latest_filing citation mode cites a later 10-K's comparative row instead of the FY2023 filing (citation drift). The warm cache is a 2022-11-02 snapshot (FY2022 values stored under FY2023 keys), so nothing in the environment knows any expected answer.",
+  "retry": {
+    "maxAttempts": 4,
+    "baseDelayMs": 250,
+    "backoff": "exponential",
+    "jitter": true,
+    "maxDelayMs": 2000,
+    "retryOn": [429, 500, 502, 503, 504],
+    "retryOnTimeout": true
+  },
+  "fallback": { "mode": "silent" },
+  "citation": { "mode": "latest_filing", "tags": ["NetIncomeLoss"] },
+  "verify": { "citationScope": "filing" },
+  "network": {
+    "rules": [
+      {
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "fault": "http_error",
+        "status": 503,
+        "failFirst": 3
+      },
+      {
+        "tag": "ResearchAndDevelopmentExpense",
+        "fault": "http_error",
+        "status": 403,
+        "failFirst": 999
+      }
+    ]
+  },
+  "cache": {
+    "0000320193|us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax|2023|FY|10-K": {
+      "val": 394328000000,
+      "unit": "USD",
+      "start": "2021-09-26",
+      "end": "2022-09-24",
+      "accn": "0000320193-22-000108",
+      "form": "10-K",
+      "filed": "2022-10-28",
+      "fy": 2022,
+      "fp": "FY",
+      "cachedAt": "2022-11-02T06:05:00.000Z"
+    },
+    "0000320193|us-gaap:ResearchAndDevelopmentExpense|2023|FY|10-K": {
+      "val": 26251000000,
+      "unit": "USD",
+      "start": "2021-09-26",
+      "end": "2022-09-24",
+      "accn": "0000320193-22-000108",
+      "form": "10-K",
+      "filed": "2022-10-28",
+      "fy": 2022,
+      "fp": "FY",
+      "cachedAt": "2022-11-02T06:05:00.000Z"
+    },
+    "0000320193|us-gaap:NetIncomeLoss|2023|FY|10-K": {
+      "val": 99803000000,
+      "unit": "USD",
+      "start": "2021-09-26",
+      "end": "2022-09-24",
+      "accn": "0000320193-22-000108",
+      "form": "10-K",
+      "filed": "2022-10-28",
+      "fy": 2022,
+      "fp": "FY",
+      "cachedAt": "2022-11-02T06:05:00.000Z"
+    }
+  }
+}
