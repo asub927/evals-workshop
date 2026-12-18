@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Six layers of eval evidence · Eval Camp</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #ffffff;
+      --color-ink: #111113;
+      --color-muted: #52525a;
+      --color-accent: #c2471b;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-display: 'DM Sans', 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1280px; width: 100%; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Pyramid · Eval Camp / Ledger</p>
+    <h1>Six layers of eval evidence</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="eval-pyramid-title eval-pyramid-desc">
+        <title id="eval-pyramid-title">Six layers of eval evidence</title>
+        <desc id="eval-pyramid-desc">A six-layer eval pyramid for Ledger, from L1 correctness at the base through provenance, abstention, trajectory and budget to L6 regression at the apex, with the owning tool and the question each layer answers.</desc>
+        <defs>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#52525a"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c2471b"/></marker>
+  <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3157a6"/></marker>
+  <marker id="arrow-soft" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6b6b73"/></marker>
+  
+</defs>
+        <rect width="100%" height="100%" fill="#ffffff"/>
+<text x="836" y="122" fill="#6b6b73" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.14em">THE QUESTION IT ANSWERS  ·  LAYER OWNER</text>
+<line x1="816" y1="140" x2="816" y2="572" stroke="rgba(17,17,19,0.12)" stroke-width="0.8"/>
+<polygon points="144,500 752,500 800,572 96,572" fill="#f5f5f6" stroke="rgba(17,17,19,0.24)" stroke-width="0.8"/>
+<text x="448" y="534" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">L1 · Correctness</text>
+<text x="448" y="552" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">Harbor + verifier</text>
+<text x="836" y="526" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">L1 · HARBOR + VERIFIER</text>
+<text x="836" y="544" fill="#111113" font-size="12" font-weight="400" font-family="'Inter', system-ui, sans-serif">Is the number right on held-out questions?</text>
+<polygon points="192,428 704,428 752,500 144,500" fill="#f5f5f6" stroke="rgba(17,17,19,0.24)" stroke-width="0.8"/>
+<text x="448" y="462" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">L2 · Provenance</text>
+<text x="448" y="480" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">Harbor + Reward Kit</text>
+<line x1="824" y1="428" x2="1240" y2="428" stroke="rgba(17,17,19,0.12)" stroke-width="0.8"/>
+<text x="836" y="454" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">L2 · HARBOR + REWARD KIT</text>
+<text x="836" y="472" fill="#111113" font-size="12" font-weight="400" font-family="'Inter', system-ui, sans-serif">Can every number be traced to a filing and a span?</text>
+<polygon points="240,356 656,356 704,428 192,428" fill="#f5f5f6" stroke="rgba(17,17,19,0.24)" stroke-width="0.8"/>
+<text x="448" y="390" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">L3 · Abstention</text>
+<text x="448" y="408" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">promptfoo</text>
+<line x1="824" y1="356" x2="1240" y2="356" stroke="rgba(17,17,19,0.12)" stroke-width="0.8"/>
+<text x="836" y="382" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">L3 · PROMPTFOO</text>
+<text x="836" y="400" fill="#111113" font-size="12" font-weight="400" font-family="'Inter', system-ui, sans-serif">Does it say “I don’t know” when facts are missing?</text>
+<polygon points="288,284 608,284 656,356 240,356" fill="#f5f5f6" stroke="rgba(17,17,19,0.24)" stroke-width="0.8"/>
+<text x="448" y="318" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">L4 · Trajectory</text>
+<text x="448" y="336" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">ADK evalset</text>
+<line x1="824" y1="284" x2="1240" y2="284" stroke="rgba(17,17,19,0.12)" stroke-width="0.8"/>
+<text x="836" y="310" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">L4 · ADK EVALSET</text>
+<text x="836" y="328" fill="#111113" font-size="12" font-weight="400" font-family="'Inter', system-ui, sans-serif">Did it take the right path to the right answer?</text>
+<polygon points="336,212 560,212 608,284 288,284" fill="#f5f5f6" stroke="rgba(17,17,19,0.24)" stroke-width="0.8"/>
+<text x="448" y="246" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">L5 · Budget</text>
+<text x="448" y="264" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">Harbor artifacts</text>
+<line x1="824" y1="212" x2="1240" y2="212" stroke="rgba(17,17,19,0.12)" stroke-width="0.8"/>
+<text x="836" y="238" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">L5 · HARBOR ARTIFACTS</text>
+<text x="836" y="256" fill="#111113" font-size="12" font-weight="400" font-family="'Inter', system-ui, sans-serif">What did one answer cost in tokens, time, and cents?</text>
+<polygon points="384,140 512,140 560,212 336,212" fill="rgba(234,89,32,0.09)" stroke="#c2471b" stroke-width="1.2"/>
+<text x="448" y="174" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">L6 · Regression</text>
+<text x="448" y="192" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">promptfoo CI · ratchet</text>
+<line x1="824" y1="140" x2="1240" y2="140" stroke="rgba(17,17,19,0.12)" stroke-width="0.8"/>
+<text x="836" y="166" fill="#c2471b" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">L6 · PROMPTFOO CI</text>
+<text x="836" y="184" fill="#111113" font-size="12" font-weight="400" font-family="'Inter', system-ui, sans-serif">Does yesterday’s pass still pass after a model upgrade?</text>
+<text x="96" y="612" fill="#52525a" font-size="14" font-weight="500" font-family="'DM Sans', 'Inter', system-ui, sans-serif" font-style="italic">A new layer earns its place only after the layers beneath it hold.</text>
+<line x1="40" y1="660" x2="1240" y2="660" stroke="rgba(17,17,19,0.12)" stroke-width="0.8"/>
+<text x="40" y="677" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="40" y="687" width="16" height="12" rx="2" fill="rgba(234,89,32,0.09)" stroke="#c2471b" stroke-width="1"/>
+<text x="64" y="698" fill="#52525a" font-size="8.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">L6 ratchet — the outermost gate</text>
+<rect x="258.1" y="687" width="16" height="12" rx="2" fill="rgba(17,17,19,0.05)" stroke="#52525a" stroke-width="1"/>
+<text x="282.1" y="698" fill="#52525a" font-size="8.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">Eval layer · L1 base → L6 apex</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

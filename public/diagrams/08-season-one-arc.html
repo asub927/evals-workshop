@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Season 1: eight deep dives, one arc · Eval Camp</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #ffffff;
+      --color-ink: #111113;
+      --color-muted: #52525a;
+      --color-accent: #c2471b;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-display: 'DM Sans', 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1280px; width: 100%; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Timeline · Eval Camp / Season 1</p>
+    <h1>Season 1: eight deep dives, one arc</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img"  aria-labelledby="season-one-arc-title season-one-arc-desc">
+        <title id="season-one-arc-title">Season 1: eight deep dives, one arc</title>
+        <desc id="season-one-arc-desc">An ordered timeline of the eight Season 1 deep dives: The Oracle Problem Again (focal start), The SUT Is Stochastic, Chasing Flakiness, Root Cause Is Four Layers Deep, Test Data Integrity, Coverage When Input Space Is Infinite, The CI Gate Is a Lie, and The Defect Log That Never Forgets. Spacing shows order, not calendar time.</desc>
+        <defs>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#52525a"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c2471b"/></marker>
+  <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3157a6"/></marker>
+  <marker id="arrow-soft" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6b6b73"/></marker>
+  
+</defs>
+        <rect width="100%" height="100%" fill="#ffffff"/>
+<text x="64" y="92" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.14em">SEASON 1 · EIGHT DEEP DIVES · ONE ATTEMPT EACH</text>
+<line x1="64" y1="106" x2="1216" y2="106" stroke="rgba(17,17,19,0.12)" stroke-width="0.8"/>
+<text x="64" y="140" fill="#52525a" font-size="14.5" font-weight="500" font-family="'DM Sans', 'Inter', system-ui, sans-serif">Eight essays, ordered so each one earns the next — and each one hands you an attempt you can run in the browser lab.</text>
+<line x1="64" y1="368" x2="1216" y2="368" stroke="#111113" stroke-width="1"/>
+<rect x="146" y="360" width="72" height="14" rx="2" fill="#ffffff"/>
+<text x="152" y="371.5" fill="#c2471b" font-size="8" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.12em">START HERE</text>
+<line x1="136" y1="324" x2="136" y2="360" stroke="rgba(194,71,27,0.55)" stroke-width="1"/>
+<line x1="280" y1="370" x2="280" y2="472" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<line x1="424" y1="308" x2="424" y2="366" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<line x1="568" y1="370" x2="568" y2="472" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<line x1="712" y1="324" x2="712" y2="366" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<line x1="856" y1="370" x2="856" y2="472" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<line x1="1000" y1="324" x2="1000" y2="366" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<line x1="1144" y1="370" x2="1144" y2="472" stroke="rgba(17,17,19,0.24)" stroke-width="1"/>
+<text x="136" y="252" fill="#c2471b" font-size="8" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">01 · WRITE THE ORACLE</text>
+<text x="136" y="274" fill="#c2471b" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">The Oracle Problem</text>
+<text x="136" y="290" fill="#c2471b" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Again</text>
+<text x="136" y="312" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">the expected answer</text>
+<text x="280" y="486" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">02 · REPEAT THE RUN</text>
+<text x="280" y="508" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">The SUT Is</text>
+<text x="280" y="524" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Stochastic</text>
+<text x="280" y="546" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">one question, three trials</text>
+<text x="424" y="252" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">03 · TRIAGE THE FLAKE</text>
+<text x="424" y="274" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Chasing Flakiness</text>
+<text x="424" y="296" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">noise or a real defect?</text>
+<text x="568" y="486" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">04 · TRACE THE LAYER</text>
+<text x="568" y="508" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Root Cause Is</text>
+<text x="568" y="524" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Four Layers Deep</text>
+<text x="568" y="546" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">model · harness · task · verifier</text>
+<text x="712" y="252" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">05 · PIN THE SOURCE</text>
+<text x="712" y="274" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Test Data</text>
+<text x="712" y="290" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Integrity</text>
+<text x="712" y="312" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">which filing, which period?</text>
+<text x="856" y="486" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">06 · SAMPLE THE SPACE</text>
+<text x="856" y="508" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Coverage When</text>
+<text x="856" y="524" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Input Space Is</text>
+<text x="856" y="540" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Infinite</text>
+<text x="856" y="562" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">60 questions, not one</text>
+<text x="1000" y="252" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">07 · RE-RUN THE SUITE</text>
+<text x="1000" y="274" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">The CI Gate</text>
+<text x="1000" y="290" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Is a Lie</text>
+<text x="1000" y="312" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">a green check is a claim</text>
+<text x="1144" y="486" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">08 · KEEP THE CASE</text>
+<text x="1144" y="508" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">The Defect Log</text>
+<text x="1144" y="524" fill="#111113" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">That Never Forgets</text>
+<text x="1144" y="546" fill="#6b6b73" font-size="9" font-weight="400" font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">the ratchet clicks again</text>
+<circle cx="136" cy="368" r="8.5" fill="#ffffff"/>
+<circle cx="136" cy="368" r="6" fill="#c2471b"/>
+<circle cx="280" cy="368" r="6.5" fill="#ffffff"/>
+<circle cx="280" cy="368" r="4" fill="#111113"/>
+<circle cx="424" cy="368" r="6.5" fill="#ffffff"/>
+<circle cx="424" cy="368" r="4" fill="#111113"/>
+<circle cx="568" cy="368" r="6.5" fill="#ffffff"/>
+<circle cx="568" cy="368" r="4" fill="#111113"/>
+<circle cx="712" cy="368" r="6.5" fill="#ffffff"/>
+<circle cx="712" cy="368" r="4" fill="#111113"/>
+<circle cx="856" cy="368" r="6.5" fill="#ffffff"/>
+<circle cx="856" cy="368" r="4" fill="#111113"/>
+<circle cx="1000" cy="368" r="6.5" fill="#ffffff"/>
+<circle cx="1000" cy="368" r="4" fill="#111113"/>
+<circle cx="1144" cy="368" r="6.5" fill="#ffffff"/>
+<circle cx="1144" cy="368" r="4" fill="#111113"/>
+<text x="64" y="622" fill="#52525a" font-size="14" font-weight="500" font-family="'DM Sans', 'Inter', system-ui, sans-serif" font-style="italic">Each essay exists because the previous one left a question unanswered.</text>
+<line x1="40" y1="660" x2="1240" y2="660" stroke="rgba(17,17,19,0.12)" stroke-width="0.8"/>
+<text x="40" y="677" fill="#52525a" font-size="8" font-weight="500" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<circle cx="48" cy="695" r="4" fill="#111113"/>
+<text x="60" y="698" fill="#52525a" font-size="8.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">Deep dive — one essay + one attempt</text>
+<circle cx="282.5" cy="695" r="6" fill="#c2471b"/>
+<text x="296.5" y="698" fill="#52525a" font-size="8.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">Focal — start here</text>
+<line x1="424.3" y1="695" x2="448.3" y2="695" stroke="#6b6b73" stroke-width="1"/>
+<text x="456.3" y="698" fill="#52525a" font-size="8.5" font-weight="400" font-family="'Inter', system-ui, sans-serif">Order shows dependency, not calendar dates</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -63,17 +63,24 @@ test("finding input validation rejects bad layers, oversized fields and unknown 
   assert.equal(FindingInputSchema.safeParse({ ...valid, evidence: ["span-a", "span-b"] }).success, true);
 });
 
-test("getFindingsStore picks JSONL when DATABASE_URL is unset and Postgres when it is set", () => {
-  const previous = process.env.DATABASE_URL;
+test("getFindingsStore picks JSONL, Vercel Blob or Postgres from the configured env", () => {
+  const previousDatabase = process.env.DATABASE_URL;
+  const previousBlob = process.env.BLOB_READ_WRITE_TOKEN;
   try {
     delete process.env.DATABASE_URL;
+    delete process.env.BLOB_READ_WRITE_TOKEN;
     assert.ok(getFindingsStore() instanceof JsonlFindingsStore);
+
+    process.env.BLOB_READ_WRITE_TOKEN = "vercel_blob_rw_test_token";
+    assert.equal(getFindingsStore().constructor.name, "BlobFindingsStore");
+
     process.env.DATABASE_URL = "postgres://user:pass@localhost:5432/evals";
-    const store = getFindingsStore();
-    assert.equal(store instanceof JsonlFindingsStore, false);
-    assert.equal(store.constructor.name, "PostgresFindingsStore");
+    assert.equal(getFindingsStore().constructor.name, "PostgresFindingsStore");
+    assert.equal(getFindingsStore() instanceof JsonlFindingsStore, false);
   } finally {
-    if (previous === undefined) delete process.env.DATABASE_URL;
-    else process.env.DATABASE_URL = previous;
+    if (previousDatabase === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = previousDatabase;
+    if (previousBlob === undefined) delete process.env.BLOB_READ_WRITE_TOKEN;
+    else process.env.BLOB_READ_WRITE_TOKEN = previousBlob;
   }
 });

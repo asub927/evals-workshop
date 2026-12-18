@@ -23,6 +23,7 @@
     "@opentelemetry/exporter-trace-otlp-http": "0.223.3",
     "@opentelemetry/resources": "2.12.2",
     "@opentelemetry/sdk-trace-base": "2.12.2",
+    "@vercel/blob": "^2.9.0",
     "ai": "6.0.350",
     "next": "16.5.3",
     "pg": "8.23.1",

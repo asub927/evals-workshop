@@ -5,7 +5,7 @@ import { FindingInputSchema } from "../../../lib/ledger/schemas";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** POST /api/findings — record a defect (Postgres when DATABASE_URL is set, else local JSONL). */
+/** POST /api/findings — record a defect (Postgres when DATABASE_URL is set, Vercel Blob when BLOB_READ_WRITE_TOKEN is, else local JSONL). */
 export async function POST(request: Request): Promise<Response> {
   let body: unknown;
   try {

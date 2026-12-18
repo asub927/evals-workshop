@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagrams · Eval Camp</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper: #ffffff;
+      --paper-2: #f5f5f6;
+      --ink: #111113;
+      --muted: #52525a;
+      --soft: #6b6b73;
+      --rule: rgba(17, 17, 19, 0.12);
+      --rule-strong: rgba(17, 17, 19, 0.24);
+      --accent: #c2471b;
+      --accent-tint: rgba(234, 89, 32, 0.09);
+      --link: #3157a6;
+      --sans: 'Inter', system-ui, sans-serif;
+      --display: 'DM Sans', 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 4rem 2rem 5rem; }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .intro { max-width: 62ch; color: var(--muted); font-size: 1.05rem; margin-bottom: 0.75rem; }
+    .note {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--soft);
+      margin-bottom: 3rem;
+    }
+    .note a { color: var(--link); text-decoration: none; }
+    .note a:hover { text-decoration: underline; }
+    ol { list-style: none; border-top: 1px solid var(--rule-strong); }
+    li { border-bottom: 1px solid var(--rule); }
+    a.card {
+      display: grid;
+      grid-template-columns: 3.25rem 11rem 1fr auto;
+      gap: 1.5rem;
+      align-items: baseline;
+      padding: 1.5rem 0.75rem;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background-color 140ms ease;
+    }
+    a.card:hover { background: var(--paper-2); }
+    a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .num {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--soft);
+    }
+    .kind {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .body h2 {
+      font-family: var(--display);
+      font-size: 1.2rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin-bottom: 0.3rem;
+    }
+    .body p { color: var(--muted); font-size: 0.92rem; max-width: 56ch; }
+    .open {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--link);
+      white-space: nowrap;
+    }
+    a.card:hover .open { color: var(--accent); }
+    .focal .num, .focal .open { color: var(--accent); }
+    .focal .body h2 { color: var(--accent); }
+    .skin {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 2.5rem;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .swatches { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
+    .swatch { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .chip {
+      width: 14px; height: 14px; border-radius: 3px;
+      border: 1px solid var(--rule-strong);
+      display: inline-block;
+    }
+    .type { font-style: italic; letter-spacing: 0.02em; }
+    @media (max-width: 820px) {
+      .wrap { padding: 2.5rem 1.25rem 3.5rem; }
+      a.card { grid-template-columns: 2.5rem 1fr; gap: 0.35rem 1rem; padding: 1.25rem 0.25rem; }
+      .num { grid-row: 1; }
+      .kind { grid-column: 2; grid-row: 1; }
+      .body { grid-column: 2; }
+      .open { grid-column: 2; margin-top: 0.35rem; }
+    }
+    @media print {
+      a.card:hover { background: transparent; }
+      .note a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="eyebrow">Eval Camp · Diagram set</p>
+    <h1>Nine diagrams for the evals season</h1>
+    <p class="intro">Every figure in the Season 1 essays and the Ledger walkthrough, in one set. Each file is a self-contained HTML page with an inline SVG — open it, print it, or embed it.</p>
+    <p class="note">Brand skin sampled from <a href="https://anantha-portfolio.asub927.workers.dev">anantha-portfolio.asub927.workers.dev</a> · light paper, ink #111113, accent #c2471b, link #3157a6 · titles in DM Sans (the site's fallback for Wotfard), body in Inter, labels in JetBrains Mono.</p>
+
+    <ol>
+      <li>
+        <a class="card" href="01-ledger-architecture.html">
+          <span class="num">01</span>
+          <span class="kind">Architecture</span>
+          <span class="body">
+            <h2>Ledger in production: runtime, evidence, and the learner lab</h2>
+            <p>How one learner question becomes trace spans, corpus rows, and graded evidence in the browser lab.</p>
+          </span>
+          <span class="open">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="02-trial-trace.html">
+          <span class="num">02</span>
+          <span class="kind">Sequence</span>
+          <span class="body">
+            <h2>One trial as a trace</h2>
+            <p>A clean trial with its span tree — and the gap where the silent-fallback flaw hides.</p>
+          </span>
+          <span class="open">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="03-eval-pyramid.html">
+          <span class="num">03</span>
+          <span class="kind">Pyramid</span>
+          <span class="body">
+            <h2>Six layers of eval evidence</h2>
+            <p>L1 correctness at the base to L6 regression at the apex, each with the question it answers and the tool that owns it.</p>
+          </span>
+          <span class="open">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="04-the-ratchet.html">
+          <span class="num">04</span>
+          <span class="kind">Loop</span>
+          <span class="body">
+            <h2>The ratchet: a defect log that never forgets</h2>
+            <p>Trace → Triage → Label → Golden set → Regression → Re-run, running around one shared defect log.</p>
+          </span>
+          <span class="open">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="05-failure-attribution.html">
+          <span class="num">05</span>
+          <span class="kind">Fishbone</span>
+          <span class="body">
+            <h2>Failure attribution: four layers deep</h2>
+            <p>Model, harness, task, verifier — with the swallowed <code>sec.fetch</code> timeout confirmed as the root cause.</p>
+          </span>
+          <span class="open">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="06-golden-set-splits.html">
+          <span class="num">06</span>
+          <span class="kind">Nested</span>
+          <span class="body">
+            <h2>The golden set: 90 questions, four rings of trust</h2>
+            <p>60 seed, 15 held-out, 10 abstention, and an adversarial innermost ring — with what ships to the browser and what stays sealed.</p>
+          </span>
+          <span class="open">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="07-browser-lab.html">
+          <span class="num">07</span>
+          <span class="kind">Architecture</span>
+          <span class="body">
+            <h2>The browser lab: what runs in the tab, what stays on the server</h2>
+            <p>DuckDB-WASM and Pyodide do the work client-side; held-out labels and findings persistence stay server-side.</p>
+          </span>
+          <span class="open">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="08-season-one-arc.html">
+          <span class="num">08</span>
+          <span class="kind">Timeline</span>
+          <span class="body">
+            <h2>Season 1: eight deep dives, one arc</h2>
+            <p>The eight essays in dependency order, each with the QE verb of its attempt. Spacing shows order, not calendar dates.</p>
+          </span>
+          <span class="open">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a class="card focal" href="09-qe-to-evals.html">
+          <span class="num">09</span>
+          <span class="kind">Requirement traceability</span>
+          <span class="body">
+            <h2>From QE practice to eval evidence — and where the analogy breaks</h2>
+            <p>Six cited QE practices traced to eval analogs and checks. An illustrative mapping, not an audit of any standard.</p>
+          </span>
+          <span class="open">Open →</span>
+        </a>
+      </li>
+    </ol>
+
+    <div class="skin">
+      <div class="swatches">
+        <span class="swatch"><span class="chip" style="background:#ffffff"></span>paper #ffffff</span>
+        <span class="swatch"><span class="chip" style="background:#f5f5f6"></span>paper-2 #f5f5f6</span>
+        <span class="swatch"><span class="chip" style="background:#111113"></span>ink #111113</span>
+        <span class="swatch"><span class="chip" style="background:#c2471b"></span>accent #c2471b</span>
+        <span class="swatch"><span class="chip" style="background:#3157a6"></span>link #3157a6</span>
+      </div>
+      <span class="type">DM Sans · Inter · JetBrains Mono — all contrast checks pass AA</span>
+    </div>
+  </div>
+</body>
+</html>

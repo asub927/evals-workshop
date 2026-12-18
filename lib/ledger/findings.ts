@@ -147,9 +147,58 @@ export class PostgresFindingsStore implements FindingsStore {
   }
 }
 
-/** Postgres when DATABASE_URL is configured, otherwise local JSONL. */
+interface BlobModule {
+  put(
+    pathname: string,
+    body: string,
+    options: { access: "private" | "public"; addRandomSuffix?: boolean; contentType?: string },
+  ): Promise<{ url: string; pathname: string }>;
+  list(options?: { prefix?: string; limit?: number }): Promise<{ blobs: { url: string; pathname: string; uploadedAt: Date }[] }>;
+  get(url: string, options: { access: "private" | "public" }): Promise<{ stream: ReadableStream<Uint8Array> } | null>;
+}
+
+async function blobSdk(): Promise<BlobModule> {
+  return (await import("@vercel/blob")) as unknown as BlobModule;
+}
+
+/**
+ * Production pilot store: one private Vercel Blob per finding. Uses
+ * BLOB_READ_WRITE_TOKEN (set when the `evals-findings` store is connected).
+ */
+export class BlobFindingsStore implements FindingsStore {
+  async add(input: FindingInput): Promise<FindingRecord> {
+    const record: FindingRecord = { ...input, id: randomUUID(), createdAt: new Date().toISOString() };
+    const stamp = record.createdAt.replace(/[:.]/g, "-");
+    const { put } = await blobSdk();
+    await put(`findings/${stamp}-${record.id}.json`, JSON.stringify(record), {
+      access: "private",
+      addRandomSuffix: false,
+      contentType: "application/json",
+    });
+    return record;
+  }
+
+  async list(limit = 50): Promise<FindingRecord[]> {
+    const { list, get } = await blobSdk();
+    const { blobs } = await list({ prefix: "findings/", limit: 1000 });
+    // Pathnames begin with the ISO timestamp, so lexical descending is newest first.
+    const newest = [...blobs].sort((a, b) => b.pathname.localeCompare(a.pathname)).slice(0, limit);
+    const records: FindingRecord[] = [];
+    for (const blob of newest) {
+      const result = await get(blob.url, { access: "private" });
+      if (!result) continue;
+      const record = JSON.parse(await new Response(result.stream).text()) as FindingRecord;
+      records.push(record);
+    }
+    return records;
+  }
+}
+
+/** Postgres when DATABASE_URL is configured, Vercel Blob when its token is, otherwise local JSONL. */
 export function getFindingsStore(): FindingsStore {
   const url = process.env.DATABASE_URL;
   if (url && url.trim().length > 0) return new PostgresFindingsStore(url);
+  const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
+  if (blobToken && blobToken.trim().length > 0) return new BlobFindingsStore();
   return new JsonlFindingsStore();
 }
